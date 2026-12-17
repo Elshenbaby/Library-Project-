@@ -15,6 +15,8 @@ pytest
 
 ## Scope
 
-- Iteration 0 is foundation only — do not add catalog/circulation features here.
+- Follow `LMS_Project_Handoff_Complete.pdf`; keep FR/BR/NFR/AC/UC identifiers stable.
+- Do not change the finalized rules (14-day loans, 5-copy limit, quantity-based inventory,
+  librarian-only circulation, partial returns, indefinite membership) without agreement.
 - Keep secrets out of git (use `.env`; never commit real keys).
 - Ask before renaming the Desktop project path or adding optional MVP extensions (fines, reservations, etc.).

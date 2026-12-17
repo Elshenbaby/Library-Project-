@@ -1,6 +1,7 @@
 # Library Management System
 
-Django foundation for a university Library Management System (Iteration 0).
+Django implementation of the university Library Management System described in
+`LMS_Project_Handoff_Complete.pdf`. See `docs/architecture.md` for how the code maps to the handoff.
 
 ## Requirements
 
@@ -15,14 +16,23 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-# Edit .env and set DJANGO_SECRET_KEY for anything beyond local smoke tests
 python manage.py migrate
+python manage.py create_librarian --username librarian --name "Head Librarian"
 python manage.py runserver
 ```
 
-- Home: http://127.0.0.1:8000/
-- Health: http://127.0.0.1:8000/health/
-- Admin: http://127.0.0.1:8000/admin/
+Log in at http://127.0.0.1:8000/accounts/login/ with the librarian account.
+
+For a demo, `python manage.py seed_demo` loads sample books, a member (`sara`), a loan, and a
+pending request through the normal services (password `Str0ng-pass-123`).
+
+## Workflow
+
+1. Visitors browse the catalog (`/catalog/`) and submit a membership request (`/membership/apply/`).
+2. A librarian approves the request, choosing a username and temporary password for the member.
+3. The librarian adds books (`/catalog/manage/`), then records borrowing and returns (`/circulation/`).
+4. Members log in to see active loans, due dates, and history (`/my/loans/`, `/my/history/`).
+5. Librarians monitor statistics and overdue loans on the dashboard (`/dashboard/`).
 
 ## Tests
 
@@ -30,6 +40,8 @@ python manage.py runserver
 source .venv/bin/activate
 pytest
 ```
+
+Tests are named after the handoff acceptance criteria (AC-xx) and business rules (BR-xx).
 
 ## Optional Postgres
 
@@ -43,19 +55,13 @@ python manage.py migrate
 ## Project layout
 
 ```
-config/           Django project package
-apps/accounts/    Custom User (STAFF / MEMBER / CLIENT)
-apps/catalog/     Stub (Iteration 1)
-apps/circulation/ Stub
-apps/reports/     Stub
-apps/common/      Health + home
-templates/        Base templates
-static/           CSS/JS
-fixtures/         Seed data (later)
-docs/             Documentation stubs
-tests/            pytest suite
+config/            Django project package
+apps/accounts/     User accounts, librarians, login (Authentication)
+apps/catalog/      Books, search, catalog maintenance (UC-01, UC-02)
+apps/membership/   Membership requests and members (UC-03 – UC-05)
+apps/circulation/  Borrowing, returns, member loan views (UC-06, UC-07)
+apps/dashboard/    Librarian dashboard (UC-08)
+apps/common/       Shared helpers, health check, home page
+templates/         Server-rendered pages (Bootstrap)
+tests/             pytest suite
 ```
-
-## Next
-
-Iteration 1 — catalog MVP (books, copies, basic browse/search).

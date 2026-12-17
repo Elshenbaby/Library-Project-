@@ -1,0 +1,16 @@
+# Optional Postgres for local development.
+# Default app DB is SQLite; set DATABASE_URL in .env to use this service.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: lms
+      POSTGRES_USER: lms
+      POSTGRES_PASSWORD: lms
+    ports:
+      - "5432:5432"
+    volumes:
+      - lms_pgdata:/var/lib/postgresql/data
+
+volumes:
+  lms_pgdata:

@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Library Management System{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <p class="brand">Library Management System</p>
+    <nav aria-label="Primary">
+      <a href="{% url 'common:home' %}">Home</a>
+      <a href="{% url 'common:health' %}">Health</a>
+    </nav>
+  </header>
+  <main class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <p>Iteration 0 foundation</p>
+  </footer>
+</body>
+</html>

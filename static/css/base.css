@@ -1,0 +1,57 @@
+:root {
+  --bg: #f6f4ef;
+  --ink: #1c1b19;
+  --accent: #2f5d50;
+  --muted: #5c5a55;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(47, 93, 80, 0.12), transparent 40%),
+    linear-gradient(180deg, #faf8f3 0%, var(--bg) 100%);
+  min-height: 100vh;
+}
+
+.site-header,
+.site-main,
+.site-footer {
+  width: min(72rem, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid rgba(28, 27, 25, 0.12);
+}
+
+.brand {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+nav a {
+  color: var(--accent);
+  margin-left: 1rem;
+  text-decoration: none;
+}
+
+.site-main {
+  padding: 3rem 0 4rem;
+}
+
+.site-footer {
+  padding: 1rem 0 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

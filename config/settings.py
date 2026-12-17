@@ -35,8 +35,9 @@ INSTALLED_APPS = [
     # Project apps
     "apps.accounts",
     "apps.catalog",
+    "apps.membership",
     "apps.circulation",
-    "apps.reports",
+    "apps.dashboard",
     "apps.common",
 ]
 
@@ -62,6 +63,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "apps.common.context_processors.library_rules",
             ],
         },
     },
@@ -103,7 +105,9 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
-AUTH_USER_MODEL = "accounts.User"
+AUTH_USER_MODEL = "accounts.UserAccount"
+LOGIN_URL = "accounts:login"
+LOGOUT_REDIRECT_URL = "common:home"
 
 LANGUAGE_CODE = "en-us"
 TIME_ZONE = "UTC"

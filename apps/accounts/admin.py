@@ -1,17 +1,18 @@
 from django.contrib import admin
-from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
 
-from .models import User
+from .models import Librarian, UserAccount
 
 
-@admin.register(User)
-class UserAdmin(DjangoUserAdmin):
-    list_display = ("username", "email", "role", "is_staff", "is_active")
-    list_filter = ("role", "is_staff", "is_active")
-    fieldsets = DjangoUserAdmin.fieldsets + (
-        ("LMS", {"fields": ("role",)}),
-    )
-    add_fieldsets = DjangoUserAdmin.add_fieldsets + (
-        ("LMS", {"fields": ("email", "role")}),
-    )
-    search_fields = ("username", "email")
+@admin.register(UserAccount)
+class UserAccountAdmin(admin.ModelAdmin):
+    list_display = ("username", "role", "is_active", "is_superuser", "created_at")
+    list_filter = ("role", "is_active")
+    search_fields = ("username",)
+    readonly_fields = ("password", "last_login", "created_at")
+    exclude = ("groups", "user_permissions")
+
+
+@admin.register(Librarian)
+class LibrarianAdmin(admin.ModelAdmin):
+    list_display = ("name", "user_account")
+    search_fields = ("name", "user_account__username")

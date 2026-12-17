@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Members · Tanta Library{% endblock %}
+
+{% block content %}
+  <h1 class="display-caps is-md mb-3">Members</h1>
+  <form method="get" class="row g-2 mb-4">
+    <div class="col-md-6">{{ form.q }}</div>
+    <div class="col-md-4">{{ form.status }}</div>
+    <div class="col-md-2"><button type="submit" class="btn btn-outline-secondary w-100">Filter</button></div>
+  </form>
+  <div class="table-responsive surface">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr><th>Name</th><th>Username</th><th>Email</th><th>Phone</th><th>Member since</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for m in members %}
+          <tr>
+            <td>{{ m.name }}</td>
+            <td>{{ m.user_account.username }}</td>
+            <td>{{ m.email }}</td>
+            <td>{{ m.phone }}</td>
+            <td>{{ m.membership_date|date:"d M Y" }}</td>
+            <td><span class="badge {% if m.is_active %}text-bg-success{% else %}text-bg-secondary{% endif %}">{{ m.get_status_display }}</span></td>
+            <td class="text-end text-nowrap">
+              <a class="btn btn-sm btn-outline-secondary" href="{% url 'membership:member_detail' m.pk %}">Manage</a>
+              {% if m.is_active %}<a class="btn btn-sm btn-lms" href="{% url 'circulation:borrow' m.pk %}">Borrow</a>{% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7" class="text-center text-muted py-4">No members found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

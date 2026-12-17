@@ -1,0 +1,16 @@
+{% load catalog_extras %}
+<div class="shelf" role="list" aria-label="Books on the shelf">
+  {% for book in books %}
+    <a role="listitem"
+       class="spine {{ book.category|spine_tone }} {{ book.pk|spine_height }}{% if book.available_quantity <= 0 %} is-out{% endif %}"
+       href="{% url 'catalog:detail' book.pk %}"
+       title="{{ book.title }} — {{ book.author }} ({{ book.available_quantity }} of {{ book.total_quantity }} available)">
+      <span class="num">{{ forloop.counter|index_number }}</span>
+      <span class="title">{{ book.title }}</span>
+      <span class="author">{{ book.author }}</span>
+    </a>
+  {% empty %}
+    <p class="text-muted align-self-center mx-auto">The shelf is empty.</p>
+  {% endfor %}
+</div>
+<div class="shelf-board"></div>

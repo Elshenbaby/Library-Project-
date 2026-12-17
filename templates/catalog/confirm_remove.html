@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Remove book · Tanta Library{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <div class="card border-danger">
+        <div class="card-body">
+          <h1 class="h4">Remove “{{ book.title }}”?</h1>
+          <p>This permanently deletes the catalog record. Books with outstanding copies or borrowing history cannot be removed.</p>
+          <form method="post" action="{% url 'catalog:remove' book.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Remove book</button>
+            <a href="{% url 'catalog:manage' %}" class="btn btn-outline-secondary">Cancel</a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

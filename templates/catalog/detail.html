@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load catalog_extras %}
+
+{% block title %}{{ book.title }} · Tanta Library{% endblock %}
+
+{% block content %}
+  <a href="{% url 'catalog:search' %}" class="back-link">&larr; Back to the catalog</a>
+  <div class="row g-5 align-items-center mt-1">
+    <div class="col-md-3 text-center">
+      <div class="spine spine-xl {{ book.category|spine_tone }}{% if book.available_quantity <= 0 %} is-out{% endif %}" aria-hidden="true">
+        <span class="num">{{ book.pk|index_number }}</span>
+        <span class="title">{{ book.title }}</span>
+        <span class="author">{{ book.author }}</span>
+      </div>
+    </div>
+    <div class="col-md-9">
+      <p class="eyebrow">{{ book.category }}</p>
+      <h1 class="display-caps is-md">{{ book.title }}</h1>
+      <p class="lede mt-3">by <span class="serif-italic fs-4 text-light">{{ book.author }}</span></p>
+      <hr class="rule">
+      <dl class="meta-list">
+        <dt>ISBN</dt><dd>{{ book.isbn|default:"—" }}</dd>
+        <dt>Category</dt><dd>{{ book.category }}</dd>
+        <dt>Total copies</dt><dd>{{ book.total_quantity }}</dd>
+        <dt>Available</dt>
+        <dd>
+          {{ book.available_quantity }}
+          {% if book.available_quantity > 0 %}<span class="badge text-bg-success ms-2">Available</span>{% else %}<span class="badge text-bg-secondary ms-2">All copies on loan</span>{% endif %}
+        </dd>
+      </dl>
+      {% if user.is_authenticated and user.is_librarian %}
+        <a class="btn btn-outline-secondary btn-sm mt-4" href="{% url 'catalog:edit' book.pk %}">Edit book</a>
+      {% elif not user.is_authenticated %}
+        <p class="text-muted small mt-4">Borrowing requires membership. <a href="{% url 'membership:apply' %}">Request membership</a></p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

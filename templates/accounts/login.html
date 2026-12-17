@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Log in · Tanta Library{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card">
+        <div class="card-body p-4">
+          <h1 class="h4 mb-3">Log in</h1>
+          <p class="text-muted small">Members and librarians log in here. Members receive their credentials from a librarian when their membership request is approved.</p>
+          <form method="post">
+            {% csrf_token %}
+            {% include "includes/form_fields.html" %}
+            <input type="hidden" name="next" value="{{ next }}">
+            <button type="submit" class="btn btn-lms w-100">Log in</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

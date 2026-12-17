@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Circulation · Tanta Library{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="display-caps is-md mb-0">Circulation</h1>
+    <a class="btn btn-lms" href="{% url 'circulation:borrow_select_member' %}">New borrowing</a>
+  </div>
+  <ul class="nav nav-pills mb-3">
+    <li class="nav-item"><a class="nav-link {% if show == 'active' %}active{% endif %}" href="?show=active">Active loans</a></li>
+    <li class="nav-item"><a class="nav-link {% if show == 'overdue' %}active{% endif %}" href="?show=overdue">Overdue</a></li>
+    <li class="nav-item"><a class="nav-link {% if show == 'all' %}active{% endif %}" href="?show=all">All history</a></li>
+  </ul>
+  {% include "circulation/includes/loan_table.html" with show_member=True librarian=True %}
+{% endblock %}

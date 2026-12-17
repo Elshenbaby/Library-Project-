@@ -1,0 +1,4 @@
+{% if loan.is_open and loan.due_date < today %}
+  <span class="badge text-bg-danger">Overdue</span>
+{% endif %}
+<span class="badge {% if loan.status == 'RETURNED' %}text-bg-secondary{% elif loan.status == 'PARTIALLY_RETURNED' %}text-bg-info{% else %}text-bg-primary{% endif %}">{{ loan.get_status_display }}</span>

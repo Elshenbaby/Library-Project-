@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Request submitted · Tanta Library{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <div class="alert alert-success">
+        <h1 class="h4">Request submitted</h1>
+        <p class="mb-0">Your membership request has been received and is <strong>Pending</strong> review by a librarian. You cannot borrow books until it is approved.</p>
+      </div>
+      <a href="{% url 'catalog:search' %}">Continue browsing the catalog</a>
+    </div>
+  </div>
+{% endblock %}

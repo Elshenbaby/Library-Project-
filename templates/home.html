@@ -1,8 +1,47 @@
 {% extends "base.html" %}
 
-{% block title %}Home · Library Management System{% endblock %}
+{% block title %}Tanta Library · Library Management System{% endblock %}
 
 {% block content %}
-  <h1>Library Management System</h1>
-  <p>Foundation is running. Catalog and circulation features land in later iterations.</p>
+  <section class="page-head pt-4">
+    <p class="eyebrow">Tanta University · Library Management System</p>
+    <h1 class="display-caps">Every book,<br><span class="serif-italic">indexed</span> &amp; on the shelf.</h1>
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-4 mt-4">
+      <p class="lede mb-0">Search the catalog by title, author, ISBN, or category and see what is available right now.</p>
+      <div class="d-flex gap-2">
+        <a class="btn btn-lms" href="{% url 'catalog:search' %}">Browse the catalog <span class="count">({{ book_count }})</span></a>
+        {% if not user.is_authenticated %}
+          <a class="btn btn-outline-secondary" href="{% url 'membership:apply' %}">Request membership</a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  {% include "catalog/includes/shelf.html" with books=shelf_books %}
+
+  <section class="mt-5">
+    <p class="eyebrow">How borrowing works</p>
+    <div class="steps">
+      <div class="step">
+        <span class="n">01</span>
+        <h3>Find a book</h3>
+        <p>Search or browse the shelf. Each book shows how many copies are available.</p>
+      </div>
+      <div class="step">
+        <span class="n">02</span>
+        <h3>Become a member</h3>
+        <p>Submit your name, email, and phone. A librarian reviews your request and gives you your login in person.</p>
+      </div>
+      <div class="step">
+        <span class="n">03</span>
+        <h3>Borrow at the desk</h3>
+        <p>A librarian records your loan. You keep up to {{ MAX_OUTSTANDING_COPIES }} copies for {{ LOAN_PERIOD_DAYS }} days.</p>
+      </div>
+      <div class="step">
+        <span class="n">04</span>
+        <h3>Track your loans</h3>
+        <p>Log in to see what you have, when it is due, and everything you have borrowed before.</p>
+      </div>
+    </div>
+  </section>
 {% endblock %}

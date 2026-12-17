@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}{{ member.name }} · Tanta Library{% endblock %}
+
+{% block content %}
+  <a href="{% url 'membership:member_list' %}" class="back-link">&larr; Back to members</a>
+  <div class="d-flex justify-content-between align-items-center my-3">
+    <h1 class="display-caps is-md mb-0">
+      {{ member.name }}
+      <span class="badge fs-6 align-middle {% if member.is_active %}text-bg-success{% else %}text-bg-secondary{% endif %}">{{ member.get_status_display }}</span>
+    </h1>
+    <div>
+      {% if member.is_active %}
+        <a class="btn btn-lms" href="{% url 'circulation:borrow' member.pk %}">New borrowing</a>
+        <form method="post" action="{% url 'membership:deactivate' member.pk %}" class="d-inline">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-outline-danger">Deactivate</button>
+        </form>
+      {% else %}
+        <form method="post" action="{% url 'membership:reactivate' member.pk %}" class="d-inline">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-outline-success">Reactivate</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="card mb-3">
+        <div class="card-body">
+          <dl class="row mb-0">
+            <dt class="col-sm-5">Username</dt><dd class="col-sm-7">{{ member.user_account.username }}</dd>
+            <dt class="col-sm-5">Member since</dt><dd class="col-sm-7">{{ member.membership_date|date:"d M Y" }}</dd>
+            <dt class="col-sm-5">Outstanding copies</dt><dd class="col-sm-7">{{ outstanding_copies }} / {{ max_copies }}</dd>
+          </dl>
+        </div>
+      </div>
+      <form method="post" class="card card-body p-4">
+        <h2 class="h5">Update information</h2>
+        {% csrf_token %}
+        {% include "includes/form_fields.html" %}
+        <button type="submit" class="btn btn-lms">Save changes</button>
+      </form>
+    </div>
+    <div class="col-lg-7">
+      <h2 class="h5">Recent borrowing</h2>
+      {% include "circulation/includes/loan_table.html" with loans=transactions show_member=False librarian=True %}
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Request membership · Tanta Library{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <h1 class="display-caps is-md mb-2">Request membership</h1>
+      <p class="text-muted">Membership is required to borrow books. A librarian will review your request; if approved, you will receive your login details in person at the library.</p>
+      <form method="post" class="card card-body p-4">
+        {% csrf_token %}
+        {% include "includes/form_fields.html" %}
+        <button type="submit" class="btn btn-lms">Submit request</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

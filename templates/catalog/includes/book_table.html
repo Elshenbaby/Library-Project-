@@ -1,0 +1,44 @@
+{% load catalog_extras %}
+<div class="table-responsive surface">
+  <table class="table table-hover align-middle mb-0">
+    <thead>
+      <tr>
+        <th>No.</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>ISBN</th>
+        <th>Category</th>
+        <th class="text-end">Total</th>
+        <th class="text-end">Available</th>
+        {% if manage %}<th class="text-end">Actions</th>{% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for book in books %}
+        <tr>
+          <td class="idx">{{ forloop.counter|index_number }}</td>
+          <td><a href="{% url 'catalog:detail' book.pk %}" class="fw-medium">{{ book.title }}</a></td>
+          <td>{{ book.author }}</td>
+          <td class="text-muted">{{ book.isbn|default:"—" }}</td>
+          <td>{{ book.category }}</td>
+          <td class="text-end">{{ book.total_quantity }}</td>
+          <td class="text-end">
+            {% if book.available_quantity > 0 %}
+              <span class="badge text-bg-success">{{ book.available_quantity }}</span>
+            {% else %}
+              <span class="badge text-bg-secondary">0</span>
+            {% endif %}
+          </td>
+          {% if manage %}
+            <td class="text-end text-nowrap">
+              <a class="btn btn-sm btn-outline-secondary" href="{% url 'catalog:edit' book.pk %}">Edit</a>
+              <a class="btn btn-sm btn-outline-danger" href="{% url 'catalog:confirm_remove' book.pk %}">Remove</a>
+            </td>
+          {% endif %}
+        </tr>
+      {% empty %}
+        <tr><td colspan="{% if manage %}8{% else %}7{% endif %}" class="text-center text-muted py-4">No matching books.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

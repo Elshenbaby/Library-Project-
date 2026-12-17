@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Borrow for {{ member.name }} · Tanta Library{% endblock %}
+
+{% block content %}
+  <a href="{% url 'circulation:borrow_select_member' %}" class="back-link">&larr; Choose a different member</a>
+  <h1 class="display-caps is-md my-3">Borrowing for {{ member.name }}</h1>
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="card">
+        <div class="card-body">
+          <dl class="mb-0">
+            <dt>Membership</dt>
+            <dd><span class="badge {% if member.is_active %}text-bg-success{% else %}text-bg-secondary{% endif %}">{{ member.get_status_display }}</span></dd>
+            <dt>Outstanding copies</dt><dd>{{ outstanding }} / {{ max_copies }}</dd>
+            <dt>Can still borrow</dt><dd class="mb-0">{{ remaining_allowance }} cop{{ remaining_allowance|pluralize:"y,ies" }}</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      {% if not member.is_active %}
+        <div class="alert alert-warning">This membership is inactive. Only approved, active members may borrow books.</div>
+      {% elif remaining_allowance == 0 %}
+        <div class="alert alert-warning">This member already has the maximum of {{ max_copies }} outstanding copies.</div>
+      {% else %}
+        <form method="post" class="card card-body p-4">
+          {% csrf_token %}
+          {{ formset.management_form }}
+          {% for error in formset.non_form_errors %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}
+          <p class="text-muted small">Select one or more books and quantities. The due date will be 14 days from today.</p>
+          {% for form in formset %}
+            <div class="row g-2 mb-2">
+              <div class="col-9">{{ form.book }}{{ form.book.errors }}</div>
+              <div class="col-3">{{ form.quantity }}{{ form.quantity.errors }}</div>
+            </div>
+          {% endfor %}
+          <button type="submit" class="btn btn-lms mt-2">Confirm borrowing</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}New borrowing · Tanta Library{% endblock %}
+
+{% block content %}
+  <h1 class="display-caps is-md mb-3">New borrowing — select member</h1>
+  <form method="get" class="row g-2 mb-4">
+    <div class="col-md-10">{{ form.q }}</div>
+    <div class="col-md-2"><button type="submit" class="btn btn-lms w-100">Find</button></div>
+  </form>
+  {% if form.q.value %}
+    <div class="list-group shadow-sm">
+      {% for m in members %}
+        {% if m.is_active %}
+          <a class="list-group-item list-group-item-action" href="{% url 'circulation:borrow' m.pk %}">
+            <strong>{{ m.name }}</strong> <span class="text-muted">· {{ m.user_account.username }} · {{ m.email }}</span>
+          </a>
+        {% else %}
+          <div class="list-group-item text-muted">
+            {{ m.name }} · {{ m.email }} <span class="badge text-bg-secondary ms-1">Inactive — cannot borrow</span>
+          </div>
+        {% endif %}
+      {% empty %}
+        <div class="list-group-item text-muted">No members match “{{ form.q.value }}”.</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}

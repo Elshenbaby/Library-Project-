@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}{% if is_new %}Add book{% else %}Edit book{% endif %} · Tanta Library{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <a href="{% url 'catalog:manage' %}" class="back-link">&larr; Back to catalog management</a>
+      <h1 class="display-caps is-md my-3">{% if is_new %}Add book{% else %}Edit “{{ book.title }}”{% endif %}</h1>
+      {% if book %}
+        <p class="text-muted small">{{ book.outstanding_quantity }} cop{{ book.outstanding_quantity|pluralize:"y,ies" }} currently on loan; total quantity cannot go below this.</p>
+      {% endif %}
+      <form method="post" class="card card-body p-4">
+        {% csrf_token %}
+        {% include "includes/form_fields.html" %}
+        <button type="submit" class="btn btn-lms">Save</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard · Tanta Library{% endblock %}
+
+{% block content %}
+  <section class="page-head d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div>
+      <p class="eyebrow">Librarian · {{ today|date:"l, d F Y" }}</p>
+      <h1 class="display-caps is-md">The <span class="serif-italic">library</span> today</h1>
+    </div>
+    <div class="actions">
+      <a class="btn btn-lms" href="{% url 'circulation:borrow_select_member' %}">New borrowing</a>
+      <a class="btn btn-outline-secondary" href="{% url 'catalog:add' %}">Add book</a>
+    </div>
+  </section>
+
+  <div class="row g-4 mb-5">
+    <div class="col-6 col-lg-3">
+      <div class="stat">
+        <div class="value">{{ summary.available_copies }}<small> / {{ summary.total_copies }}</small></div>
+        <div class="label">Copies available <span class="count">({{ summary.book_titles }} titles, {{ summary.outstanding_copies }} on loan)</span></div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat">
+        <div class="value">{{ summary.active_loans }}</div>
+        <div class="label">Active borrowing transactions</div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat{% if summary.overdue_loans %} is-alert{% endif %}">
+        <div class="value">{{ summary.overdue_loans }}</div>
+        <div class="label">Overdue transactions</div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat">
+        <div class="value">{{ summary.registered_members }}<small{% if summary.pending_requests %} class="is-warn"{% endif %}> · {{ summary.pending_requests }} pending</small></div>
+        <div class="label">Registered members <span class="count">({{ summary.active_members }} active)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="mb-5">
+    <div class="d-flex justify-content-between align-items-baseline mb-2">
+      <p class="eyebrow mb-0">01 — Overdue <span class="count">({{ summary.overdue_loans }})</span></p>
+      <a class="small" href="{% url 'circulation:loan_list' %}?show=overdue">View all &rarr;</a>
+    </div>
+    {% include "circulation/includes/loan_table.html" with loans=overdue_loans show_member=True librarian=True %}
+  </section>
+
+  <section class="mb-5">
+    <div class="d-flex justify-content-between align-items-baseline mb-2">
+      <p class="eyebrow mb-0">02 — Active loans, earliest due first <span class="count">({{ summary.active_loans }})</span></p>
+      <a class="small" href="{% url 'circulation:loan_list' %}">View all &rarr;</a>
+    </div>
+    {% include "circulation/includes/loan_table.html" with loans=active_loans show_member=True librarian=True %}
+  </section>
+
+  <section>
+    <div class="d-flex justify-content-between align-items-baseline mb-2">
+      <p class="eyebrow mb-0">03 — Pending membership requests <span class="count">({{ summary.pending_requests }})</span></p>
+      <a class="small" href="{% url 'membership:request_list' %}">View all &rarr;</a>
+    </div>
+    <ul class="index-list">
+      {% for r in pending_requests %}
+        <li>
+          <a class="index-row" href="{% url 'membership:request_detail' r.pk %}">
+            <span class="idx">{{ forloop.counter|stringformat:"02d" }}</span>
+            <span class="t">{{ r.name }}</span>
+            <span class="a">{{ r.email }}</span>
+            <span class="c">{{ r.phone }}</span>
+            <span class="avail">{{ r.submitted_at|date:"d M" }}</span>
+          </a>
+        </li>
+      {% empty %}
+        <li class="text-muted py-3">No pending requests.</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

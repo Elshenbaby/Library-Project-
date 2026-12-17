@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Return for loan #{{ loan.pk }} · Tanta Library{% endblock %}
+
+{% block content %}
+  <a href="{% url 'circulation:loan_detail' loan.pk %}" class="back-link">&larr; Back to loan #{{ loan.pk }}</a>
+  <h1 class="display-caps is-md my-3">Process return — loan #{{ loan.pk }}</h1>
+  <p class="text-muted">{{ loan.member.name }} · borrowed {{ loan.borrowing_date|date:"d M Y" }} · due {{ loan.due_date|date:"d M Y" }}</p>
+  <form method="post" class="card card-body p-4 col-lg-8">
+    {% csrf_token %}
+    {% for error in form.non_field_errors %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}
+    <table class="table align-middle">
+      <thead><tr><th>Book</th><th class="text-end">Outstanding</th><th style="width: 9rem">Returning now</th></tr></thead>
+      <tbody>
+        {% for item, field in form.rows %}
+          <tr>
+            <td>{{ item.book.title }}</td>
+            <td class="text-end">{{ item.outstanding_quantity }} of {{ item.borrowed_quantity }}</td>
+            <td>{{ field }}{{ field.errors }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <button type="submit" class="btn btn-lms">Record return</button>
+  </form>
+{% endblock %}

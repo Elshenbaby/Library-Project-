@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+
+{% block title %}My borrowing history · Tanta Library{% endblock %}
+
+{% block content %}
+  <h1 class="display-caps is-md mb-3">My borrowing history</h1>
+  {% include "circulation/includes/loan_table.html" with show_member=False librarian=False %}
+{% endblock %}

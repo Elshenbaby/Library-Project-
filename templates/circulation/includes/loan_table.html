@@ -1,0 +1,36 @@
+<div class="table-responsive surface">
+  <table class="table table-hover align-middle mb-0">
+    <thead>
+      <tr>
+        <th>Loan</th>
+        {% if show_member %}<th>Member</th>{% endif %}
+        <th>Books</th>
+        <th>Due</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for loan in loans %}
+        <tr>
+          <td class="idx">{% if librarian %}<a href="{% url 'circulation:loan_detail' loan.pk %}">#{{ loan.pk|stringformat:"03d" }}</a>{% else %}#{{ loan.pk|stringformat:"03d" }}{% endif %}</td>
+          {% if show_member %}<td><a href="{% url 'membership:member_detail' loan.member.pk %}">{{ loan.member.name }}</a></td>{% endif %}
+          <td>
+            {% for item in loan.items.all %}
+              <div>{{ item.book.title }} <span class="text-muted small text-nowrap">× {{ item.borrowed_quantity }}{% if item.returned_quantity %}, {{ item.returned_quantity }} returned{% endif %}</span></div>
+            {% endfor %}
+          </td>
+          <td class="text-nowrap">
+            <div class="{% if loan.is_open and loan.due_date < today %}text-danger-emphasis fw-medium{% endif %}">{{ loan.due_date|date:"d M Y" }}</div>
+            <div class="text-muted small">borrowed {{ loan.borrowing_date|date:"d M" }}</div>
+          </td>
+          <td>
+            <div class="d-flex flex-wrap gap-1">{% include "circulation/includes/loan_status.html" %}</div>
+            {% if loan.is_open %}<div class="text-muted small mt-1">{{ loan.outstanding_quantity }} outstanding</div>{% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="{% if show_member %}5{% else %}4{% endif %}" class="text-center text-muted py-4">No borrowing records.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

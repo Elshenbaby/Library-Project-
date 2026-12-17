@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Loan #{{ loan.pk }} · Tanta Library{% endblock %}
+
+{% block content %}
+  <a href="{% url 'circulation:loan_list' %}" class="back-link">&larr; Back to circulation</a>
+  <div class="d-flex justify-content-between align-items-center my-3">
+    <h1 class="display-caps is-md mb-0">Loan #{{ loan.pk }} {% include "circulation/includes/loan_status.html" %}</h1>
+    {% if loan.is_open %}
+      <a class="btn btn-lms" href="{% url 'circulation:return' loan.pk %}">Process return</a>
+    {% endif %}
+  </div>
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="card">
+        <div class="card-body">
+          <dl class="mb-0">
+            <dt>Member</dt><dd><a href="{% url 'membership:member_detail' loan.member.pk %}">{{ loan.member.name }}</a></dd>
+            <dt>Borrowing date</dt><dd>{{ loan.borrowing_date|date:"d M Y" }}</dd>
+            <dt>Due date</dt><dd>{{ loan.due_date|date:"d M Y" }}</dd>
+            <dt>Processed by</dt><dd>{{ loan.processed_by }}</dd>
+            <dt>Outstanding copies</dt><dd class="mb-0">{{ loan.outstanding_quantity }}</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <h2 class="h5">Borrowed books</h2>
+      <div class="table-responsive surface mb-4">
+        <table class="table align-middle mb-0">
+          <thead><tr><th>Book</th><th class="text-end">Borrowed</th><th class="text-end">Returned</th><th class="text-end">Outstanding</th></tr></thead>
+          <tbody>
+            {% for item in loan.items.all %}
+              <tr>
+                <td><a href="{% url 'catalog:detail' item.book.pk %}">{{ item.book.title }}</a></td>
+                <td class="text-end">{{ item.borrowed_quantity }}</td>
+                <td class="text-end">{{ item.returned_quantity }}</td>
+                <td class="text-end">{{ item.outstanding_quantity }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <h2 class="h5">Return history</h2>
+      {% for ret in loan.returns.all %}
+        <div class="card card-body p-4 mb-2">
+          <div class="small text-muted">{{ ret.return_date|date:"d M Y H:i" }} · processed by {{ ret.processed_by }}</div>
+          {% for ri in ret.items.all %}<div>{{ ri.borrowing_item.book.title }} × {{ ri.returned_quantity }}</div>{% endfor %}
+        </div>
+      {% empty %}
+        <p class="text-muted">No returns recorded yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}

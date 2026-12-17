@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load catalog_extras %}
+
+{% block title %}Catalog · Tanta Library{% endblock %}
+
+{% block content %}
+  <section class="page-head">
+    <p class="eyebrow">The catalog <span class="count">({{ books|length }}{% if is_filtered %} found{% endif %})</span></p>
+    <h1 class="display-caps is-md mb-4">Search the <span class="serif-italic">library</span></h1>
+    <form method="get" class="search-bar">
+      {{ form.q }}
+      {{ form.category }}
+      <input type="hidden" name="view" value="{{ view }}">
+      <button type="submit" class="btn btn-lms px-4">Search</button>
+      {% if is_filtered %}<a class="btn btn-outline-secondary" href="?view={{ view }}">Clear</a>{% endif %}
+    </form>
+  </section>
+
+  <div class="view-switch mb-3">
+    <a href="?{% if filters_query %}{{ filters_query }}&amp;{% endif %}view=shelf" class="{% if view == 'shelf' %}is-active{% endif %}">The shelf</a>,
+    <a href="?{% if filters_query %}{{ filters_query }}&amp;{% endif %}view=list" class="{% if view == 'list' %}is-active{% endif %}">A list</a>
+  </div>
+
+  {% if view == "shelf" %}
+    {% include "catalog/includes/shelf.html" %}
+    <p class="text-muted small">Faded spines have no copies available right now. Spine colour groups books by category.</p>
+  {% else %}
+    <ul class="index-list">
+      {% for book in books %}
+        <li>
+          <a class="index-row{% if book.available_quantity <= 0 %} is-out{% endif %}" href="{% url 'catalog:detail' book.pk %}">
+            <span class="idx">{{ forloop.counter|index_number }}</span>
+            <span class="t">{{ book.title }}</span>
+            <span class="a">{{ book.author }}</span>
+            <span class="c">{{ book.category }}</span>
+            <span class="avail">{{ book.available_quantity }} <span class="count">/ {{ book.total_quantity }}</span></span>
+          </a>
+        </li>
+      {% empty %}
+        <li class="text-muted py-4">No matching books.</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endblock %}

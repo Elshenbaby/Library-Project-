@@ -47,6 +47,6 @@ def remove_book(book_id: int) -> None:
     if book.borrowing_items.exists():
         raise BusinessRuleError(
             "This book has borrowing history, which must be retained; it cannot be removed.",
-            rule="FR-28",
+            rule="BR-14",
         )
     book.delete()

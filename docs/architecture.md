@@ -41,5 +41,5 @@ Each module separates:
   MEMBER `user_accounts` row with a librarian-chosen temporary password.
 - Deactivating a member sets `members.status = INACTIVE` and disables the login account; reactivation
   reverses both.
-- Books with outstanding copies cannot be removed (BR-14); books with any borrowing history are also kept
-  so historical records are retained (FR-28).
+- Every book with borrowing history is kept, including books whose loans are fully returned; only books
+  without history can be removed (BR-14, which also preserves historical records for FR-28).

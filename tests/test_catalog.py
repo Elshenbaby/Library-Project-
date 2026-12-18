@@ -92,13 +92,14 @@ def test_br14_book_with_outstanding_copies_cannot_be_removed(make_book, member, 
 
 
 @pytest.mark.django_db
-def test_book_with_history_is_retained(make_book, member, librarian):
+def test_br14_book_with_returned_history_is_retained(make_book, member, librarian):
     book = make_book()
     loan = borrow_books(member_id=member.pk, librarian=librarian, items=[(book.pk, 1)])
     process_return(transaction_id=loan.pk, librarian=librarian, items=[(loan.items.get().pk, 1)])
     with pytest.raises(BusinessRuleError) as exc:
         services.remove_book(book.pk)
-    assert exc.value.rule == "FR-28"
+    assert exc.value.rule == "BR-14"
+    assert Book.objects.filter(pk=book.pk).exists()
 
 
 @pytest.mark.django_db
